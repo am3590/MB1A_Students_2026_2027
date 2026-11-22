@@ -16,8 +16,75 @@ gt(dcounts)
 
 #calculating variables from the given data
 
-summarise(
-  Total_Novel_Count_Mutations = sum(total_nm)
+data_summary <- dcounts |> 
+  summarise(
+  total_nm = sum(Novel_Mutation_Count),
+  max_nm = max(Novel_Mutation_Count),
+  mean_nm = mean(Novel_Mutation_Count),
+  variance_nm = var(Novel_Mutation_Count)
 )
+
+gt(data_summary)
+
+```
+
+```{r}
+ggplot(dcounts,aes(x = Novel_Mutation_Count)) +
+  geom_bar() + 
+  ggtitle("Number of populations with mutations")+ 
+  xlab("Number of Mutations")+
+  ylab("Number of populations")+
+  theme_minimal()
+
+
+
+```
+
+```{r}
+# to create empty vectors where data from the loop will be stored
+
+mean_sim <- c()
+var_sim <- c()
+
+sample_mean <- data_summary |> pull(mean_nm)
+n_populations <- nrow(dcounts)
+
+for (i in seq_len(1000)) {
+  simulated_counts <- rpois(
+    n = n_populations,
+    lambda = sample_mean
+  )
+  
+  current_mean <- mean(simulated_counts)
+  current_var <- var(simulated_counts)
+  
+  mean_sim <- c(mean_sim, current_mean)
+  var_sim <- c(var_sim, current_var)
+}
+
+df_table <- tibble(
+  mean = mean_sim,
+  variance = var_sim,
+  diff = abs(mean_sim- var_sim)
+)
+
+
+
+
+
+```
+
+```{r}
+#In your drosophila.qmd Quarto file, using ggplot, plot a histogram (geom_histogram()) showing the difference between the mean and variance values in your simulated data.
+
+ggplot(df_table, aes(x = diff))+ 
+  geom_histogram(bins = 50)+ 
+  ggtitle("Difference in mean and variance")+
+  xlab("Difference")+
+  ylab("Number of Mutations")+
+  theme_minimal()
+
+  
+  
 
 ```
