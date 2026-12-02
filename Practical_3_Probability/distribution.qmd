@@ -1,0 +1,42 @@
+```{r}
+library(tidyverse)
+library(gt)
+library(janitor)
+set.seed(42)
+```
+
+```{r}
+ggplot(geo, aes(
+  x = total_length_cm
+)) +
+  geom_histogram(aes(y = after_stat(density)),
+    bins = 30
+  ) +
+  ggtitle("Distribution of total length in Geotria fish  - Observed") +
+  xlab("Total length (cm)") +
+  ylab("Density") +
+  theme_minimal()
+```
+
+
+
+
+```{r}
+fish <- read_csv("data/fish.csv") |> clean_names()
+geotria_mean <- mean(pull(geo, total_length_cm))
+geotria_sd <-sd(pull(geo, total_length_cm))
+
+geo <- fish |> filter(genus == "Geotria")
+
+ggplot(geo, aes(x = total_length_cm)) +
+  geom_histogram(aes(y = after_stat(density)))+
+  stat_function(fun = dnorm, args = list(mean = geotria_mean, sd = geotria_sd)) +
+  ggtitle("Geotria fish total length") +
+  xlab("Length") +
+  ylab("Frequency") +
+  theme_minimal()
+
+```
+
+
+
