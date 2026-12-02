@@ -3,6 +3,8 @@ library(tidyverse)
 library(gt)
 library(janitor)
 set.seed(42)
+
+
 ```
 
 ```{r}
@@ -19,7 +21,7 @@ ggplot(geo, aes(
 ```
 
 
-
+ghjhjk
 
 ```{r}
 fish <- read_csv("data/fish.csv") |> clean_names()
